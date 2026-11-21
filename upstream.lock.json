@@ -1,0 +1,13 @@
+{
+  "xiaozhi": {
+    "repository": "https://github.com/78/xiaozhi-esp32.git",
+    "tag": "v2.6.0",
+    "commit": "4de00aed740595a8713b01f8332b9b2cf30685bc"
+  },
+  "esp_idf": {
+    "repository": "https://github.com/espressif/esp-idf.git",
+    "tag": "v6.0.1",
+    "commit": "8c19b156084a0753687347cca1f5355782893533",
+    "local_patches": ["scripts/patch_idf.py: preserve UTF-8 paths when reading compiler response files"]
+  }
+}

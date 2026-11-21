@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#11646c">
+  <meta name="description" content="在同一 Wi-Fi 下查看小智冰箱食物记录、到期提醒与设备状态。">
+  <title>冰箱食物管家</title>
+  <style>
+    :root{--ink:#17333e;--muted:#5e7580;--line:#dce7e9;--paper:#fff;--page:#f1f6f7;--teal:#11646c;--blue:#286291;--red:#a83437;--amber:#94610b;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--page);font-size:16px;line-height:1.55}
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:disabled{cursor:wait;opacity:.65}a{color:var(--teal)}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #79c5d2;outline-offset:3px}svg{display:block;flex:none}button{border:0}h1,h2,h3,p{margin:0}button,input,select{min-height:44px}input,select{min-width:0}main{max-width:1120px;margin:auto;padding:28px 24px 38px}.masthead{background:#fff;border-bottom:1px solid var(--line)}.topbar{max-width:1120px;margin:auto;min-height:100px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:14px;align-items:center}.brand-icon{width:49px;height:55px;border-radius:15px;background:#e9f4f2;color:var(--teal);display:grid;place-items:center}.eyebrow{font-size:.875rem;letter-spacing:.06em;color:var(--teal);font-weight:650}.brand h1{font-size:1.65rem;line-height:1.25;letter-spacing:-.04em;margin-top:3px}.connection{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.875rem;color:var(--muted)}.connection-dot{width:8px;height:8px;border-radius:50%;background:#9aabb2}.connection[data-state="online"] .connection-dot{background:#208273}.connection[data-state="offline"] .connection-dot{background:#b4524a}.connection[data-state="demo"] .connection-dot{background:#bd851e}.notice{border:1px solid #e0cb8d;border-radius:14px;background:#fff7df;color:#785814;padding:12px 16px;font-size:.875rem;margin-bottom:18px}.notice.error{background:#fff2ef;border-color:#edc9c2;color:#963d32}.notice.demo{background:#edf3fc;border-color:#c9d8ef;color:#355e8e}.overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);gap:20px}.intro{border-radius:var(--radius);background:var(--teal);color:white;padding:27px 30px;display:flex;flex-direction:column;justify-content:space-between;min-height:204px;position:relative;overflow:hidden}.intro::after{content:"";position:absolute;right:-28px;bottom:-92px;width:230px;height:230px;border:1px solid #ffffff1c;border-radius:50%;pointer-events:none}.intro-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.intro .eyebrow{color:#c5e5e1}.date{font-size:.875rem;color:#d4ece9}.intro h2{font-size:1.75rem;line-height:1.4;letter-spacing:-.035em;margin:19px 0 7px;position:relative;z-index:1}.intro p{color:#d7eeeb;font-size:.9375rem;max-width:36em;position:relative;z-index:1}.device-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.device-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-label{font-size:.875rem;color:var(--muted);font-weight:600}.live-tag{font-size:.875rem;color:var(--teal);background:#eaf5f1;padding:3px 9px;border-radius:7px}.battery-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.battery-reading{font-size:1.9rem;font-weight:700;line-height:1.2;letter-spacing:-.045em}.battery-unit{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:5px;color:var(--muted)}.battery-level{font-size:.875rem;color:var(--muted);margin-top:6px}.battery-icon{color:#7f969e}.battery-icon.high{color:#278679}.battery-icon.medium{color:#ac7c27}.battery-icon.low{color:#b94846}.battery-icon .battery-fill{opacity:.18}.battery-icon.high .battery-fill{opacity:1}.battery-icon.medium .battery-fill{opacity:.65}.battery-icon.low .battery-fill{opacity:.35}.battery-note{font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.stat{padding:18px 21px;background:var(--paper);border:1px solid var(--line);border-radius:16px}.stat-label{color:var(--muted);font-size:.875rem}.stat-value{font-size:1.85rem;font-weight:700;line-height:1.2;margin-top:7px;letter-spacing:-.04em}.stat-unit{font-size:.875rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:5px}.stat.soon .stat-value{color:var(--amber)}.stat.expired .stat-value{color:var(--red)}.list-section{margin-top:30px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}.section-heading h2{font-size:1.2rem;letter-spacing:-.025em}.section-heading p{color:var(--muted);font-size:.875rem;margin-top:3px}.refresh{display:flex;align-items:center;gap:7px;color:var(--teal);background:white;border:1px solid var(--line);padding:9px 13px;border-radius:11px;font-size:.875rem;white-space:nowrap}.refresh svg{width:17px;height:17px}.refresh.busy svg{animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.filters{display:grid;grid-template-columns:minmax(0,1fr) 172px 170px;gap:12px;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:6px}.field-label{font-size:.875rem;color:var(--muted)}.input-wrap{position:relative}.input-wrap svg{position:absolute;left:13px;top:14px;color:#77929b;width:19px;height:19px;pointer-events:none}.input-wrap input{width:100%;padding:11px 13px 11px 41px;border:1px solid #d3e1e5;border-radius:11px;background:white;color:var(--ink);font-size:1rem}.input-wrap input::placeholder{color:#80949d}.field select{appearance:none;width:100%;padding:11px 36px 11px 13px;border:1px solid #d3e1e5;border-radius:11px;background-color:#fff;color:var(--ink);font-size:1rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235e7580' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.result-line{color:var(--muted);font-size:.875rem;margin:0 2px 12px;min-height:1.4em}.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.food-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.food-body{padding:20px 21px 17px}.food-top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}.food-name{font-size:1.1rem;font-weight:650;overflow-wrap:anywhere;line-height:1.45}.food-id{color:var(--muted);font-size:.875rem;margin-top:3px}.quantity{white-space:nowrap;font-weight:650;color:#47606b;background:#f0f5f6;border-radius:9px;padding:4px 9px;font-size:.9375rem}.status-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:17px}.status{font-size:.875rem;padding:4px 9px;border-radius:7px;background:#edf4fa;color:var(--blue);font-weight:550;max-width:100%}.status.expired{background:#fceceb;color:var(--red)}.status.due_today,.status.due_soon{background:#fff3d8;color:var(--amber)}.status.unknown_time{background:#edf0f3;color:#637482}.days{font-size:.875rem;color:var(--muted);white-space:nowrap}.food-dates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}.food-dates dt,.detail-list dt{color:var(--muted);font-size:.875rem}.food-dates dd,.detail-list dd{font-size:.9375rem;margin:3px 0 0;font-variant-numeric:tabular-nums}.food-dates{margin-bottom:0}.food-notes{font-size:.875rem;margin-top:14px;padding-top:12px;border-top:1px solid #edf1f3;color:var(--muted)}.food-notes p+p{margin-top:4px}.food-notes .warning{color:#8d5b0c}.record-details{border-top:1px solid #e8eef0;background:#fbfcfd}.record-details summary{padding:11px 21px;font-size:.875rem;color:var(--muted);cursor:pointer;min-height:44px}.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:0 21px 15px;margin:0}.empty{border:1px dashed #c8dade;border-radius:var(--radius);text-align:center;padding:48px 20px;background:#ffffff80}.empty-icon{color:#8caaad;margin:0 auto 15px}.empty h3{font-size:1.1rem;font-weight:600}.empty p{font-size:.9375rem;max-width:34em;margin:8px auto 0;color:var(--muted)}.connection-help{font-size:.9375rem;color:var(--muted);margin:12px auto 0;max-width:36em}.footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.875rem;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.footer-meta{display:flex;flex-wrap:wrap;gap:4px 15px;max-width:65%}.footer-note{max-width:35%;text-align:right}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){main{padding:20px 18px 28px}.topbar{padding:19px 18px;min-height:90px}.brand h1{font-size:1.4rem}.brand-icon{width:43px;height:49px}.brand{gap:11px}.overview{grid-template-columns:1fr;gap:15px}.intro{padding:23px;min-height:177px}.intro h2{font-size:1.6rem;margin-top:15px}.device-card{padding:18px 21px;gap:13px}.device-heading{margin-bottom:0}.battery-row{align-items:center}.battery-reading{font-size:1.6rem}.battery-note{padding-top:9px}.stats{gap:10px;margin-top:15px}.stat{padding:14px 13px}.stat-value{font-size:1.65rem}.filters{grid-template-columns:1fr 1fr}.field.search-field{grid-column:1/-1}.food-grid{grid-template-columns:1fr}.list-section{margin-top:25px}.footer{flex-direction:column;gap:10px}.footer-meta,.footer-note{max-width:100%;text-align:left}}
+    @media(max-width:420px){.eyebrow{font-size:.875rem;letter-spacing:0}.connection{font-size:.875rem;gap:6px}.topbar{gap:12px}.brand-icon{display:none}.brand h1{font-size:1.35rem}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:14px 17px}.intro-top{align-items:flex-start;flex-direction:column;gap:4px}.intro{min-height:190px}.section-heading{gap:10px}.section-heading p{max-width:16em}.food-body{padding:18px}.record-details summary{padding-left:18px}.detail-list{padding-left:18px;padding-right:18px}.status-row{align-items:flex-start}.food-dates{gap:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><svg width="27" height="35" viewBox="0 0 27 35" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="2" width="21" height="29" rx="3"/><path d="M3 13h21M8 7v3M8 18v6M7 31v2M20 31v2" stroke-linecap="round"/></svg></div>
+        <div><p class="eyebrow">小智 · 局域网看板</p><h1>冰箱食物管家</h1></div>
+      </div>
+      <div id="connection" class="connection" data-state="loading" role="status"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">正在连接</span></div>
+    </div>
+  </header>
+  <main>
+    <div id="demo-notice" class="notice demo" hidden>演示模式：这里显示的是示例食物和设备信息，不会连接或修改真实设备。</div>
+    <div id="connection-notice" class="notice error" role="status" hidden></div>
+    <div id="storage-notice" class="notice error" role="alert" hidden></div>
+    <div id="clock-notice" class="notice" role="status" hidden>设备时间尚未校准。食物日期仍可查看，暂不判断剩余天数和是否到期。</div>
+    <section class="overview" aria-label="食物与设备概览">
+      <div class="intro">
+        <div class="intro-top"><span class="eyebrow">每一份食物，都有记录</span><span id="device-date" class="date">正在读取设备日期</span></div>
+        <div><h2 id="overview-title">正在读取冰箱记录</h2><p id="overview-description">连上设备后，食物清单会自动更新。</p></div>
+      </div>
+      <div class="device-card">
+        <div class="device-heading"><h2 class="section-label">设备电池</h2><span class="live-tag">电压估计</span></div>
+        <div class="battery-row">
+          <div><div class="battery-reading"><span id="battery-voltage">—</span><span class="battery-unit">V</span></div><p id="battery-level" class="battery-level">等待电池信息</p></div>
+          <svg id="battery-icon" class="battery-icon" width="63" height="35" viewBox="0 0 63 35" aria-hidden="true"><rect x="1.5" y="3.5" width="53" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M59 12v11" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect class="battery-fill" x="7" y="9" width="10" height="17" rx="2" fill="currentColor"/><rect class="battery-fill" x="21" y="9" width="10" height="17" rx="2" fill="currentColor"/><rect class="battery-fill" x="35" y="9" width="13" height="17" rx="2" fill="currentColor"/></svg>
+        </div>
+        <p class="battery-note">电量档位根据电池电压估计，不能代表精确百分比。</p>
+      </div>
+    </section>
+    <section class="stats" aria-label="库存统计">
+      <div class="stat"><p class="stat-label">登记批次</p><p class="stat-value"><span id="stat-batches">—</span><span class="stat-unit">批</span></p></div>
+      <div class="stat"><p class="stat-label">食物数量</p><p class="stat-value"><span id="stat-quantity">—</span><span class="stat-unit">件</span></p></div>
+      <div class="stat soon"><p class="stat-label">今天及近期到期</p><p class="stat-value"><span id="stat-soon">—</span><span class="stat-unit">批</span></p></div>
+      <div class="stat expired"><p class="stat-label">超过登记期限</p><p class="stat-value"><span id="stat-expired">—</span><span class="stat-unit">批</span></p></div>
+    </section>
+    <section class="list-section" aria-labelledby="inventory-heading">
+      <div class="section-heading"><div><h2 id="inventory-heading">食物清单</h2><p id="update-info">同一 Wi-Fi 下，每 2 秒自动刷新</p></div><button id="refresh" class="refresh" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16.5 9a6.5 6.5 0 1 0-1.1 4.7M16.5 4v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="refresh-label">刷新</span></button></div>
+      <div class="filters">
+        <label class="field search-field"><span class="field-label">查找食物</span><span class="input-wrap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.1 4.1" stroke-linecap="round"/></svg><input id="search" type="search" maxlength="120" placeholder="输入名称或批次编号" autocomplete="off"></span></label>
+        <label class="field"><span class="field-label">查看范围</span><select id="filter"><option value="all">全部食物</option><option value="attention">近期需关注</option><option value="expired">超过登记期限</option><option value="opened">已开封</option></select></label>
+        <label class="field"><span class="field-label">排序方式</span><select id="sort"><option value="expiry">到期日期优先</option><option value="name">食物名称</option><option value="newest">最近登记优先</option></select></label>
+      </div>
+      <p id="result-info" class="result-line" aria-live="polite">等待设备返回清单</p>
+      <div id="food-grid" class="food-grid"></div>
+      <div id="empty" class="empty">
+        <svg class="empty-icon" width="43" height="43" viewBox="0 0 43 43" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 9h23v29H10zM15 9V5h13v4M16 17h11M16 23h11M16 29h7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="empty-title">等待设备数据</h3><p id="empty-description">请在设备所在的 Wi-Fi 下打开此页面。</p>
+      </div>
+    </section>
+    <footer class="footer"><div class="footer-meta"><span id="device-name">设备：待连接</span><span id="device-ip">地址：—</span><span id="device-uptime">已运行：—</span><span id="device-firmware">固件：—</span></div><p class="footer-note">按登记日期提供提醒，不能判断食物是否变质。</p></footer>
+    <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    const POLL_MS = 2000;
+    const TIMEOUT_MS = 5000;
+    const MAX_RESPONSE_CHARS = 180000;
+    const DEMO = new URLSearchParams(window.location.search).get('demo') === '1';
+    const STATUS_LABELS = Object.freeze({unknown_time:'待校时',expired:'已超过登记期限',due_today:'今天到期',due_soon:'即将到期',in_date:'未到登记期限'});
+    const STATUS_KEYS = new Set(Object.keys(STATUS_LABELS));
+    const $ = id => document.getElementById(id);
+    let state = null;
+    let pollTimer = null;
+    let controller = null;
+    let busy = false;
+    let pageActive = true;
+    let lastUpdate = null;
+    let lastListSignature = '';
+    let lastConnection = 'loading';
+    let hasValidInventory = false;
+    const text = (id,value) => { $(id).textContent = String(value); };
+    const element = (tag,className,value) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value !== undefined) node.textContent = String(value);
+      return node;
+    };
+    function dateLabel(value) {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '未登记';
+      return value;
+    }
+    function normalize(payload) {
+      if (!payload || typeof payload !== 'object' || !payload.device || typeof payload.device !== 'object' || !payload.inventory || !Array.isArray(payload.inventory.items) || payload.inventory.items.length > 100 || !Number.isSafeInteger(payload.inventory.revision) || payload.inventory.revision < 0) throw new Error('invalid_state');
+      const seen = new Set();
+      const clockValid = payload.device.clock_valid === true;
+      const items = payload.inventory.items.map(item => {
+        if (!item || !Number.isSafeInteger(item.id) || item.id < 1 || seen.has(item.id) || typeof item.name !== 'string' || !item.name.trim() || item.name.length > 160 || !Number.isSafeInteger(item.quantity) || item.quantity < 1 || item.quantity > 999) throw new Error('invalid_item');
+        seen.add(item.id);
+        const safe = {...item};
+        ['produced_on','expires_on','stored_on','opened_on','opened_expires_on','effective_expires_on'].forEach(key => { safe[key] = typeof item[key] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item[key]) ? item[key] : ''; });
+        safe.status = clockValid && STATUS_KEYS.has(item.status) ? item.status : 'unknown_time';
+        safe.days_remaining = clockValid && Number.isSafeInteger(item.days_remaining) ? item.days_remaining : null;
+        safe.opened_deadline_unknown = item.opened_deadline_unknown === true || Boolean(safe.opened_on && !safe.opened_expires_on);
+        return safe;
+      });
+      return {device:{...payload.device,clock_valid:clockValid},inventory:{revision:payload.inventory.revision,items,storage_ready:payload.inventory.storage_ready !== false,storage_error:typeof payload.inventory.storage_error === 'string' ? payload.inventory.storage_error.slice(0,200) : ''}};
+    }
+    function statusCounts(items) {
+      return {quantity:items.reduce((sum,item) => sum + item.quantity,0),soon:items.filter(item => item.status === 'due_today' || item.status === 'due_soon').length,expired:items.filter(item => item.status === 'expired').length};
+    }
+    function displayTime(date) {
+      return date.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+    }
+    function uptimeLabel(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '—';
+      const days = Math.floor(seconds / 86400), hours = Math.floor(seconds / 3600) % 24, minutes = Math.floor(seconds / 60) % 60;
+      if (days) return days + ' 天 ' + hours + ' 小时';
+      if (hours) return hours + ' 小时 ' + minutes + ' 分钟';
+      return minutes + ' 分钟';
+    }
+    function setConnection(next) {
+      $('connection').dataset.state = next;
+      text('connection-label',{loading:'正在连接',online:'设备在线',offline:'连接中断',demo:'演示模式'}[next]);
+      if (lastConnection !== next && next !== 'loading') text('announcement',{online:'已连接设备，清单已更新。',offline:'设备连接中断，保留上次收到的记录。',demo:'正在查看演示数据。'}[next]);
+      lastConnection = next;
+      $('connection-notice').hidden = next !== 'offline';
+      if (next === 'offline') text('connection-notice',state ? '设备暂时无法连接，当前保留上次收到的记录。请确认设备已开机，并与手机或电脑连接同一个 Wi-Fi。' : '暂时无法读取设备。请确认设备已开机，并使用同一 Wi-Fi 下的设备网页地址访问。');
+      updateTimestamp();
+      if (!state) {
+        text('overview-title',next === 'offline' ? '暂时无法读取冰箱记录' : '正在读取冰箱记录');
+        text('overview-description',next === 'offline' ? '连接恢复后，页面会自动获取最新清单。' : '连上设备后，食物清单会自动更新。');
+        text('empty-title',next === 'offline' ? '尚未收到设备记录' : '等待设备数据');
+      }
+    }
+    function updateTimestamp() {
+      if (DEMO) { text('update-info','演示清单 · 可体验搜索和筛选'); return; }
+      if (state && !state.inventory.storage_ready) { text('update-info',(lastUpdate ? '上次有效记录 ' + displayTime(lastUpdate) + ' · ' : '') + '账本读取异常'); return; }
+      if (!lastUpdate) { text('update-info','同一 Wi-Fi 下，每 2 秒自动刷新'); return; }
+      text('update-info','上次更新 ' + displayTime(lastUpdate) + (lastConnection === 'offline' ? ' · 连接中断' : document.visibilityState === 'hidden' ? ' · 已暂停刷新' : ' · 每 2 秒刷新'));
+    }
+    function renderDevice(device) {
+      text('device-date',device.clock_valid ? '设备日期 ' + dateLabel(device.local_date) : '设备时间待校准');
+      $('clock-notice').hidden = device.clock_valid;
+      const battery = device.battery && typeof device.battery === 'object' ? device.battery : {};
+      const available = battery.available === true && Number.isFinite(battery.voltage_v) && battery.voltage_v > 0 && battery.voltage_v < 6;
+      text('battery-voltage',available ? battery.voltage_v.toFixed(2) : '—');
+      const level = available && ['high','medium','low'].includes(battery.level) ? battery.level : 'unknown';
+      text('battery-level',available ? {high:'电量估计：较高',medium:'电量估计：中等',low:'电量估计：较低，请充电',unknown:'已读取电压，档位待估计'}[level] : '尚未读取到电池电压');
+      $('battery-icon').setAttribute('class','battery-icon ' + level);
+      text('device-name','设备：' + (typeof device.name === 'string' ? device.name.slice(0,80) : '冰箱食物管家'));
+      text('device-ip','地址：' + (typeof device.ip === 'string' && device.ip ? device.ip.slice(0,80) : '—'));
+      text('device-firmware','固件：' + (typeof device.firmware === 'string' ? device.firmware.slice(0,80) : '—'));
+      text('device-uptime','已运行：' + uptimeLabel(device.uptime_s));
+    }
+    function renderOverview() {
+      const items = state.inventory.items, counts = statusCounts(items);
+      if (!state.inventory.storage_ready) {
+        text('stat-batches',hasValidInventory ? items.length : '—');
+        text('stat-quantity',hasValidInventory ? counts.quantity : '—');
+        text('stat-soon','—'); text('stat-expired','—');
+        text('overview-title','本地账本暂时不可读取');
+        text('overview-description',hasValidInventory ? '当前保留上次有效记录，仅供核对。请检查设备存储状态。' : '暂时无法确认库存数量与期限，请检查设备存储状态。');
+        return;
+      }
+      text('stat-batches',items.length);
+      text('stat-quantity',counts.quantity);
+      text('stat-soon',state.device.clock_valid ? counts.soon : '—');
+      text('stat-expired',state.device.clock_valid ? counts.expired : '—');
+      if (!state.device.clock_valid) {
+        text('overview-title','先校准时间，再判断期限');
+        text('overview-description','已保存 ' + items.length + ' 批食物，日期记录仍然可以查看。');
+      } else if (counts.expired) {
+        text('overview-title',counts.expired + ' 批食物已超过登记期限');
+        text('overview-description',counts.soon ? '另外有 ' + counts.soon + ' 批今天或近期到期，可在下面逐一查看。' : '请核对对应批次；已用完的食物可以告诉小智更新记录。');
+      } else if (counts.soon) {
+        text('overview-title',counts.soon + ' 批食物近期到期');
+        text('overview-description','清单默认按到期日期排列，方便安排接下来的取用。');
+      } else if (items.length) {
+        text('overview-title','暂时没有临期提醒');
+        text('overview-description','已记录 ' + items.length + ' 批、共 ' + counts.quantity + ' 件食物。开封后的期限也需要单独留意。');
+      } else {
+        text('overview-title','从记录第一份食物开始');
+        text('overview-description','告诉小智食物名称、数量和到期日期，确认保存后会显示在这里。');
+      }
+    }
+    function addDate(list,label,value) {
+      const part = element('div');
+      part.append(element('dt','',label),element('dd','',value));
+      list.append(part);
+    }
+    function createFoodCard(item) {
+      const card = element('article','food-card');
+      const body = element('div','food-body');
+      const top = element('div','food-top');
+      const title = element('div');
+      title.append(element('h3','food-name',item.name),element('p','food-id','批次 #' + String(item.id).padStart(3,'0')));
+      top.append(title,element('span','quantity','× ' + item.quantity));
+      const statusRow = element('div','status-row');
+      statusRow.append(element('span','status ' + item.status,STATUS_LABELS[item.status]));
+      let remaining = '';
+      if (item.days_remaining !== null) remaining = item.days_remaining < 0 ? '已超 ' + Math.abs(item.days_remaining) + ' 天' : item.days_remaining === 0 ? '今天' : '还剩 ' + item.days_remaining + ' 天';
+      if (remaining) statusRow.append(element('span','days',remaining));
+      const dates = element('dl','food-dates');
+      addDate(dates,'登记到期日',dateLabel(item.expires_on));
+      addDate(dates,'生产日期',dateLabel(item.produced_on));
+      body.append(top,statusRow,dates);
+      if (item.opened_on || item.opened_deadline_unknown || (item.effective_expires_on && item.effective_expires_on !== item.expires_on)) {
+        const notes = element('div','food-notes');
+        if (item.opened_on) notes.append(element('p','','开封日期：' + dateLabel(item.opened_on)));
+        if (item.opened_deadline_unknown) notes.append(element('p','warning','开封后的期限尚未登记，请按包装说明补充。'));
+        else if (item.opened_expires_on) notes.append(element('p','','开封后期限：' + dateLabel(item.opened_expires_on)));
+        if (item.effective_expires_on && item.effective_expires_on !== item.expires_on) notes.append(element('p','warning','当前提醒按 ' + dateLabel(item.effective_expires_on) + ' 判断。'));
+        body.append(notes);
+      }
+      const details = element('details','record-details');
+      details.dataset.id = String(item.id);
+      const detailList = element('dl','detail-list');
+      addDate(detailList,'存入日期',dateLabel(item.stored_on));
+      addDate(detailList,'当前提醒期限',dateLabel(item.effective_expires_on || item.expires_on));
+      details.append(element('summary','','记录详情'),detailList);
+      card.append(body,details);
+      return card;
+    }
+    function visibleItems() {
+      const query = $('search').value.trim().toLocaleLowerCase(), filter = $('filter').value, sort = $('sort').value;
+      const items = state.inventory.items.filter(item => {
+        const searchable = (item.name + ' ' + item.id + ' #' + String(item.id).padStart(3,'0')).toLocaleLowerCase();
+        if (query && !searchable.includes(query)) return false;
+        if (filter === 'attention') return ['expired','due_today','due_soon'].includes(item.status);
+        if (filter === 'expired') return item.status === 'expired';
+        if (filter === 'opened') return Boolean(item.opened_on);
+        return true;
+      });
+      items.sort((a,b) => {
+        if (sort === 'name') return a.name.localeCompare(b.name,'zh-CN') || a.id - b.id;
+        if (sort === 'newest') return (b.stored_on || '').localeCompare(a.stored_on || '') || b.id - a.id;
+        return (a.effective_expires_on || a.expires_on || '9999').localeCompare(b.effective_expires_on || b.expires_on || '9999') || a.id - b.id;
+      });
+      return items;
+    }
+    function renderList(force) {
+      if (!state) return;
+      const items = visibleItems();
+      const signature = JSON.stringify([items,$('search').value,$('filter').value,$('sort').value,state.inventory.storage_ready,hasValidInventory]);
+      if (!force && signature === lastListSignature) return;
+      lastListSignature = signature;
+      const expanded = new Set(Array.from($('food-grid').querySelectorAll('details[open]')).map(node => node.dataset.id));
+      const focused = document.activeElement;
+      const focusedDetails = focused && focused.tagName === 'SUMMARY' ? focused.parentElement.dataset.id : null;
+      const fragment = document.createDocumentFragment();
+      items.forEach(item => {
+        const card = createFoodCard(item), details = card.querySelector('details');
+        if (expanded.has(String(item.id))) details.open = true;
+        fragment.append(card);
+      });
+      $('food-grid').replaceChildren(fragment);
+      if (focusedDetails) {
+        const same = Array.from($('food-grid').querySelectorAll('details')).find(node => node.dataset.id === focusedDetails);
+        if (same) same.querySelector('summary').focus({preventScroll:true});
+      }
+      $('empty').hidden = items.length > 0;
+      text('result-info',!state.inventory.storage_ready && !hasValidInventory ? '尚未取得有效账本' : '显示 ' + items.length + ' / ' + state.inventory.items.length + ' 批 · ' + (state.inventory.storage_ready ? '同名食物按批次分别记录' : '上次有效记录，仅供核对'));
+      if (!items.length) {
+        if (!state.inventory.storage_ready) {
+          text('empty-title','无法读取本地账本');
+          text('empty-description',hasValidInventory ? '上次有效记录中没有符合当前条件的食物，现有库存暂时无法确认。' : '设备已响应，但账本存储出现异常。恢复后会自动显示有效记录。');
+          return;
+        }
+        const noInventory = state.inventory.items.length === 0;
+        text('empty-title',noInventory ? '还没有登记食物' : '没有符合条件的食物');
+        text('empty-description',noInventory ? '对小智说出食物名称、数量和到期日期，确认保存后，清单会自动更新。' : !state.device.clock_valid && ['attention','expired'].includes($('filter').value) ? '设备尚未校时，暂时不能按到期状态筛选。请选择“全部食物”查看记录。' : '试试其他关键词，或将查看范围改为“全部食物”。');
+      }
+    }
+    function applyState(payload) {
+      const next = normalize(payload);
+      if (next.inventory.storage_ready) { hasValidInventory = true; lastUpdate = new Date(); }
+      else next.inventory.items = state ? state.inventory.items.map(item => next.device.clock_valid ? item : {...item,status:'unknown_time',days_remaining:null}) : [];
+      state = next;
+      $('storage-notice').hidden = state.inventory.storage_ready;
+      if (!state.inventory.storage_ready) text('storage-notice',(hasValidInventory ? '设备本地账本异常，当前保留上次有效记录，仅供核对。' : '设备本地账本异常，暂时无法读取库存。') + (state.inventory.storage_error ? '设备提示：' + state.inventory.storage_error : '请检查设备存储状态。'));
+      renderDevice(state.device);
+      renderOverview();
+      renderList(false);
+      setConnection(DEMO ? 'demo' : 'online');
+    }
+    function schedulePoll(delay = POLL_MS) {
+      if (pollTimer !== null) clearTimeout(pollTimer);
+      pollTimer = null;
+      if (!DEMO && pageActive && document.visibilityState !== 'hidden') pollTimer = setTimeout(refresh,delay);
+    }
+    async function refresh() {
+      if (DEMO || busy || !pageActive || document.visibilityState === 'hidden') return;
+      if (pollTimer !== null) clearTimeout(pollTimer);
+      pollTimer = null;
+      busy = true;
+      $('refresh').disabled = true;
+      $('refresh').classList.add('busy');
+      text('refresh-label','更新中');
+      const request = new AbortController();
+      controller = request;
+      const timeout = setTimeout(() => request.abort(),TIMEOUT_MS);
+      try {
+        const response = await fetch('/api/state',{method:'GET',cache:'no-store',credentials:'same-origin',signal:request.signal,headers:{Accept:'application/json'}});
+        if (!response.ok) throw new Error('http_' + response.status);
+        const body = await response.text();
+        if (body.length > MAX_RESPONSE_CHARS) throw new Error('response_too_large');
+        applyState(JSON.parse(body));
+      } catch (error) {
+        if (pageActive && document.visibilityState !== 'hidden' && request.signal.reason !== 'page_hidden' && request.signal.reason !== 'page_left') setConnection('offline');
+      } finally {
+        clearTimeout(timeout);
+        if (controller === request) controller = null;
+        busy = false;
+        $('refresh').disabled = false;
+        $('refresh').classList.remove('busy');
+        text('refresh-label','刷新');
+        schedulePoll();
+      }
+    }
+    function demoState() {
+      const item = (id,name,quantity,expires_on,days_remaining,status,extra={}) => ({id,name,quantity,expires_on,produced_on:'2026-11-15',stored_on:'2026-11-18',opened_on:'',opened_expires_on:'',effective_expires_on:expires_on,days_remaining,status,opened_deadline_unknown:false,...extra});
+      return {device:{name:'厨房小智',firmware:'演示预览',ip:'192.168.1.86',uptime_s:185430,clock_valid:true,local_date:'2026-11-21',battery:{available:true,voltage_v:3.89,level:'medium',method:'voltage_estimate'}},inventory:{revision:12,items:[
+        item(1,'原味酸奶',2,'2026-11-20',-1,'expired'),
+        item(2,'鲜牛奶',1,'2026-11-21',0,'due_today'),
+        item(3,'鸡胸肉',2,'2026-11-23',2,'due_soon'),
+        item(4,'鲜牛奶',2,'2026-11-27',6,'in_date'),
+        item(5,'芝士片',1,'2026-12-08',17,'in_date',{opened_on:'2026-11-19',opened_deadline_unknown:true}),
+        item(6,'豆腐',1,'2026-11-25',2,'due_soon',{opened_on:'2026-11-21',opened_expires_on:'2026-11-23',effective_expires_on:'2026-11-23'})
+      ]}};
+    }
+    $('search').addEventListener('input',() => renderList(true));
+    $('filter').addEventListener('change',() => renderList(true));
+    $('sort').addEventListener('change',() => renderList(true));
+    $('refresh').addEventListener('click',refresh);
+    document.addEventListener('visibilitychange',() => {
+      if (document.visibilityState === 'hidden') {
+        if (pollTimer !== null) clearTimeout(pollTimer);
+        pollTimer = null;
+        if (controller) controller.abort('page_hidden');
+      } else if (!busy) refresh();
+      updateTimestamp();
+    });
+    window.addEventListener('pagehide',() => {
+      pageActive = false;
+      if (pollTimer !== null) clearTimeout(pollTimer);
+      pollTimer = null;
+      if (controller) controller.abort('page_left');
+    });
+    window.addEventListener('pageshow',() => {
+      pageActive = true;
+      if (!busy) refresh();
+    });
+    if (DEMO) {
+      $('demo-notice').hidden = false;
+      $('refresh').hidden = true;
+      applyState(demoState());
+    } else refresh();
+  })();
+  </script>
+</body>
+</html>

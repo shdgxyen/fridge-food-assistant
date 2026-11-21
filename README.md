@@ -70,6 +70,8 @@ bash scripts/build.sh --battery-adc  # 已确认 GPIO1 分压接线后使用
 
 按 [实机验收表](docs/实机验收.md) 逐项记录实际结果。
 
+本次标准版与 ADC 版均已编译并打包，自动检查详情及未验证范围见 [验证记录](docs/验证记录.md)。
+
 ## 上游资料
 
 - [小智 ESP32 源码](https://github.com/78/xiaozhi-esp32/tree/v2.6.0)

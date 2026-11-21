@@ -64,6 +64,8 @@ def main() -> None:
     (destination / "manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
     (destination / "SHA256SUMS").write_text("".join(f"{f['sha256']}  {f['path']}\n" for f in files))
     shutil.copy2(ROOT / "scripts/flash.py", destination / "flash.py")
+    for name in ("使用与接线.md", "小智角色提示词.txt"):
+        shutil.copy2(ROOT / "docs" / name, destination / name)
     shutil.make_archive(str(destination), "zip", root_dir=destination)
     print(f"Packaged {destination}")
 
